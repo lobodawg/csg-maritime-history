@@ -1,5 +1,7 @@
 /* Curated text. Heritage items cite California State Military Museum pages; all 2016-2024 text traces to the CSG Maritime Timeline. */
 window.MUSEUM = {
+  wiki_gaspee: {t:"Gaspee affair (Wikipedia)", u:"https://en.wikipedia.org/wiki/Gaspee_affair", noarch:true},
+  wiki_chelsea: {t:"Battle of Chelsea Creek (Wikipedia)", u:"https://en.wikipedia.org/wiki/Battle_of_Chelsea_Creek", noarch:true},
   wiki_machias: {t:"Battle of Machias (Wikipedia)", u:"https://en.wikipedia.org/wiki/Battle_of_Machias", noarch:true},
   navbn:  {t:"The Naval Battalion of the National Guard of California", u:"https://www.militarymuseum.org/NavBn.html"},
   cnm:    {t:"History of California State Naval Forces (Mark J. Denger)", u:"https://www.militarymuseum.org/CNM.html"},
@@ -14,7 +16,9 @@ window.MUSEUM = {
 };
 
 window.HERITAGE = [
-  {y:"1775", h:"The Battle of Machias", b:"On 11–12 JUN 1775, at Machias in the Province of Massachusetts Bay (now Maine), local militiamen captured the British armed schooner HMS Margaretta. The action, also known as the Battle of the Margaretta, was an early naval engagement of the American Revolutionary War.", s:["wiki_machias"]},
+  {y:"1772", h:"The Gaspee Affair", b:"On 09 JUN 1772, the British revenue schooner HMS Gaspee ran aground on what is now Gaspee Point, Rhode Island, while chasing a packet ship. Early on 10 JUN, Rhode Island colonists rowed out in boats, boarded her and burned her. It was an act of armed resistance nearly three years before the Revolutionary War began.", s:["wiki_gaspee"]},
+  {y:"1775", h:"The Battle of Chelsea Creek", b:"On 27–28 MAY 1775, during the Siege of Boston, colonial militia fought British forces from the shore along Chelsea Creek. The British armed schooner Diana ran aground, was abandoned by her crew, and was stripped and burned by the colonists early on 28 MAY.", s:["wiki_chelsea"]},
+  {y:"1775", h:"The Battle of Machias", b:"On 11–12 JUN 1775, at Machias in the Province of Massachusetts Bay (now Maine), militiamen in the commandeered sloop Unity pursued and captured the British armed schooner HMS Margaretta. Unlike the Gaspee Affair and the Battle of Chelsea Creek, in which colonists in boats or on shore attacked grounded ships, Machias was a fight between vessels under way: the first ship-to-ship engagement of the war.", s:["wiki_machias"]},
   {y:"1849", h:"An \"army and navy of this State\"", b:"California's 1849 Constitution authorized both an army and a navy for the state. The California Militia was formally organized just before statehood, but a naval militia was not formed until 1891.", s:["navbn","csg"]},
   {y:"1849", h:"Steam comes to San Francisco", b:"The USS Edith arrived at San Francisco on 21 MAR 1849, the second steamship to do so. She brought news that Congress had adjourned without organizing a territorial government. The Army then called a constitutional convention at Monterey.", s:["edith"]},
   {y:"1853-54", h:"Mare Island, Vallejo", b:"The oldest naval base on the West Coast was founded in 1853, and its shipyard was established in 1854. Its first ship, the gunboat Saginaw, was launched in 1859. Mare Island lies on the western edge of Vallejo, which became Cal Guard 47's home port in October 2020.", s:["mare"]},
