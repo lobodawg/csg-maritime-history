@@ -1,5 +1,6 @@
 /* Curated text. Heritage items cite California State Military Museum pages; all 2016-2024 text traces to the CSG Maritime Timeline. */
 window.MUSEUM = {
+  wiki_machias: {t:"Battle of Machias (Wikipedia)", u:"https://en.wikipedia.org/wiki/Battle_of_Machias", noarch:true},
   navbn:  {t:"The Naval Battalion of the National Guard of California", u:"https://www.militarymuseum.org/NavBn.html"},
   cnm:    {t:"History of California State Naval Forces (Mark J. Denger)", u:"https://www.militarymuseum.org/CNM.html"},
   navres: {t:"California Naval History: The Genesis of the Naval Reserve", u:"https://www.militarymuseum.org/NavRes.html"},
@@ -13,6 +14,7 @@ window.MUSEUM = {
 };
 
 window.HERITAGE = [
+  {y:"1775", h:"The Battle of Machias", b:"On 11–12 JUN 1775, at Machias in the Province of Massachusetts Bay (now Maine), local militiamen captured the British armed schooner HMS Margaretta. The action, also known as the Battle of the Margaretta, was an early naval engagement of the American Revolutionary War.", s:["wiki_machias"]},
   {y:"1849", h:"An \"army and navy of this State\"", b:"California's 1849 Constitution authorized both an army and a navy for the state. The California Militia was formally organized just before statehood, but a naval militia was not formed until 1891.", s:["navbn","csg"]},
   {y:"1849", h:"Steam comes to San Francisco", b:"The USS Edith arrived at San Francisco on 21 MAR 1849, the second steamship to do so. She brought news that Congress had adjourned without organizing a territorial government. The Army then called a constitutional convention at Monterey.", s:["edith"]},
   {y:"1853-54", h:"Mare Island, Vallejo", b:"The oldest naval base on the West Coast was founded in 1853, and its shipyard was established in 1854. Its first ship, the gunboat Saginaw, was launched in 1859. Mare Island lies on the western edge of Vallejo, which became Cal Guard 47's home port in October 2020.", s:["mare"]},

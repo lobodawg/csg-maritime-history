@@ -33,11 +33,11 @@ function arch(k){var w=el("span","arch"," (");var a=el("a",null,"archived copy")
   var li=el("li",h.modern?"modern":null);li.appendChild(el("span","hy",h.y));
   var c=el("div","hc");c.appendChild(el("h3",null,h.h));c.appendChild(el("p",null,h.b));
   var s=el("p","cite");s.appendChild(document.createTextNode("Source: "));
-  h.s.forEach(function(k,i){if(i)s.appendChild(document.createTextNode("; "));var a=el("a",null,M[k].t);a.href=M[k].u;a.rel="noopener";a.target="_blank";s.appendChild(a);s.appendChild(arch(k));});
+  h.s.forEach(function(k,i){if(i)s.appendChild(document.createTextNode("; "));var a=el("a",null,M[k].t);a.href=M[k].u;a.rel="noopener";a.target="_blank";s.appendChild(a);if(!M[k].noarch)s.appendChild(arch(k));});
   if(h.modern){s.appendChild(document.createTextNode("; CSG Maritime Timeline"));}
   c.appendChild(s);li.appendChild(c);hl.appendChild(li);
 });
-var hs=$("heritage-sources");Object.keys(M).forEach(function(k){var li=el("li");var a=el("a",null,M[k].t);a.href=M[k].u;a.rel="noopener";a.target="_blank";li.appendChild(a);li.appendChild(arch(k));li.appendChild(el("span","url"," "+M[k].u));hs.appendChild(li);});
+var hs=$("heritage-sources");Object.keys(M).forEach(function(k){var li=el("li");var a=el("a",null,M[k].t);a.href=M[k].u;a.rel="noopener";a.target="_blank";li.appendChild(a);if(!M[k].noarch)li.appendChild(arch(k));li.appendChild(el("span","url"," "+M[k].u));hs.appendChild(li);});
 
 /* timeline */
 $("tl-total").textContent=T.length;
