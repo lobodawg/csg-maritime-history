@@ -67,7 +67,7 @@ h3{font-size:1.25rem;margin:1em 0 .4em}
 .hc{background:#fff;border:1px solid #e7dcc0;border-radius:10px;padding:14px 20px;box-shadow:0 1px 3px rgba(60,40,0,.06)}
 .htl li.modern .hc{border-color:var(--sea);background:var(--foam)}
 .hc h3{margin:.1em 0 .3em;font-size:1.15rem}.hc p{margin:.3em 0}
-.cite{font-size:.82rem;color:var(--muted)}
+.cite{font-size:.82rem;color:var(--muted)}.cite a{color:var(--sea);text-decoration:underline;font-weight:600}
 .bridge{text-align:center;margin-top:30px;font-weight:700}
 @media (max-width:640px){.htl:before{left:8px}.htl li{grid-template-columns:1fr;gap:4px;padding-left:34px}.htl li:after{left:1px}.hy{text-align:left}}
 /* timeline */
