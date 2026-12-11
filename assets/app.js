@@ -29,8 +29,8 @@ stats.forEach(function(s){var d=el("div","stat");d.appendChild(el("b",null,Strin
 /* heritage */
 var M=window.MUSEUM, hl=$("heritage-list");
 function arch(k){var w=el("span","arch"," (");var a=el("a",null,"archived copy");a.href="sources/militarymuseum/"+k+".html";a.title="Local archived copy of this militarymuseum.org page, retrieved 03 NOV 2026";w.appendChild(a);w.appendChild(document.createTextNode(")"));return w;}
-(window.HERITAGE||[]).forEach(function(h){
-  var li=el("li",h.modern?"modern":null);li.appendChild(el("span","hy",h.y));
+(window.HERITAGE||[]).forEach(function(h,hi){
+  var li=el("li",h.modern?"modern":null);li.id="her-"+hi;li.appendChild(el("span","hy",h.y));
   var c=el("div","hc");c.appendChild(el("h3",null,h.h));c.appendChild(el("p",null,h.b));
   var s=el("p","cite");s.appendChild(document.createTextNode("Source: "));
   h.s.forEach(function(k,i){if(i)s.appendChild(document.createTextNode("; "));var a=el("a",null,M[k].t);a.href=M[k].u;a.rel="noopener";a.target="_blank";s.appendChild(a);if(!M[k].noarch)s.appendChild(arch(k));});
@@ -77,7 +77,7 @@ function render(){
   var E=$("entries");E.innerHTML="";var last="";
   rows.slice(0,state.limit).forEach(function(r){
     var y=r.d.slice(0,4);if(y!==last){E.appendChild(el("li","ysep",y));last=y;}
-    var li=el("li","entry c"+r.c);
+    var li=el("li","entry c"+r.c);li.id="tl-"+T.indexOf(r);
     var top=el("div","etop");top.appendChild(el("time",null,fmt(r.d)));top.appendChild(el("span","tag c"+r.c,CAT[r.c]));top.appendChild(el("span","tag unit",UNIT[r.u]));
     if(r.v)top.appendChild(el("span","tag ves",r.v));if(r.ph){var c=el("span","cam","\uD83D\uDCF7");c.title="Photos or video in the source collections";c.setAttribute("aria-label","has photos");top.appendChild(c);}
     li.appendChild(top);
@@ -97,6 +97,15 @@ function render(){
   $("tl-more").hidden=rows.length<=state.limit;
 }
 render();
+/* navigation hook used by assets/chat.js ("Ask the archive"): show an entry or a year in the timeline */
+function flash(n){n.classList.add("flash");setTimeout(function(){n.classList.remove("flash");},3500);}
+window.CSG_NAV={
+  entry:function(i){var r=T[i];if(!r)return false;var li=$("tl-"+i);
+    if(!li){state={year:r.d.slice(0,4),cats:{},unit:"",vessel:"",q:"",photo:false,limit:400};$("filters").reset();render();li=$("tl-"+i);}
+    if(!li)return false;li.tabIndex=-1;li.scrollIntoView({block:"center"});li.focus({preventScroll:true});flash(li);return true;},
+  heritage:function(i){var li=$("her-"+i);if(!li)return false;li.tabIndex=-1;li.scrollIntoView({block:"center"});li.focus({preventScroll:true});flash(li);return true;},
+  year:function(y){state={year:String(y),cats:{},unit:"",vessel:"",q:"",photo:false,limit:40};$("filters").reset();render();$("timeline").scrollIntoView();return true;}
+};
 
 /* missions */
 var MC=$("mission-cards");
