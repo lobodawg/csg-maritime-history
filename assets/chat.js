@@ -3,7 +3,8 @@
    sets no cookies and stores nothing. */
 (function(){
 "use strict";
-var W=window,T=W.TIMELINE||[],H=W.HERITAGE||[],V=W.VIDEOS||[],EG=W.ENTRY_GAL||{},M=W.MUSEUM||{};
+var W=window,T=W.TIMELINE||[],H=W.HERITAGE||[],FQ=W.FAQ||[],V=W.VIDEOS||[],EG=W.ENTRY_GAL||{},M=W.MUSEUM||{};
+function strip(h){var t=document.createElement("div");t.innerHTML=h;return (t.textContent||"").replace(/\s+/g," ").trim();}
 var CAT={D:"Drill",M:"Mission",V:"Vessel acquisition",X:"Maintenance",A:"Admin"};
 var MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
 var MONNAME={january:"jan",february:"feb",march:"mar",april:"apr",june:"jun",july:"jul",august:"aug",september:"sep",sept:"sep",october:"oct",november:"nov",december:"dec",jan:"jan",feb:"feb",mar:"mar",apr:"apr",may:"may",jun:"jun",jul:"jul",aug:"aug",sep:"sep",oct:"oct",nov:"nov",dec:"dec"};
@@ -50,6 +51,7 @@ function build(){
     (G2I[i]||[]).forEach(function(k){EG[k].p.forEach(function(p){add(d,p.t,1);});});});
   H.forEach(function(h,i){var ys=yearsOf(h.y),d=doc("h",i,ys[0]||"0",ys);
     add(d,h.h,4);ys.forEach(function(y){add(d,y,4);});add(d,h.b,1.5,true);(h.s||[]).forEach(function(k){if(M[k])add(d,M[k].t,1);});});
+  FQ.forEach(function(f,i){var d=doc("f",i,"0",[]);add(d,f.q,4);add(d,f.tags||"",3);add(d,strip(f.a),1.5,true);});
   V.forEach(function(v,i){var ys=[v.y,(v.u||"").slice(0,4)].filter(Boolean),d=doc("v",i,v.u||"0",v.y?[v.y]:ys);
     add(d,v.t,4);add(d,v.c,1.5);add(d,v.n,1.5,true);add(d,v.y||"",3);add(d,(v.u||"").slice(0,4),1);});
   var df={};docs.forEach(function(d){Object.keys(d.f).forEach(function(k){df[k]=(df[k]||0)+1;});});
@@ -140,6 +142,8 @@ function card(r){
     var g=el("a","ask-go","Go to entry");g.href="#tl-"+r.i;g.addEventListener("click",function(e){e.preventDefault();jump(function(){return W.CSG_NAV&&W.CSG_NAV.entry(r.i);});});go.appendChild(g);}
   else if(r.k==="h"){var h=H[r.i];txt=h.b;title=h.h;meta.appendChild(el("time",null,h.y));meta.appendChild(el("span","ask-kind","Heritage"));
     var g2=el("a","ask-go","Go to entry");g2.href="#her-"+r.i;g2.addEventListener("click",function(e){e.preventDefault();jump(function(){return W.CSG_NAV&&W.CSG_NAV.heritage(r.i);});});go.appendChild(g2);}
+  else if(r.k==="f"){var fq=FQ[r.i];txt=strip(fq.a);title=fq.q;meta.appendChild(el("span","ask-kind","FAQ"));
+    var g4=el("a","ask-go","Go to entry");g4.href="#faq-"+r.i;g4.addEventListener("click",function(e){e.preventDefault();jump(function(){return W.CSG_NAV&&W.CSG_NAV.faq&&W.CSG_NAV.faq(r.i);});});go.appendChild(g4);}
   else{var v=V[r.i];txt=v.n;title=v.t;meta.appendChild(el("time",null,v.y||fmt(v.u)));meta.appendChild(el("span","ask-kind","Video \u00B7 "+v.c));
     var yt=el("a","ask-go","\u25B6 Watch on "+(v.site||"YouTube"));yt.href=v.url||"https://www.youtube.com/watch?v="+v.id;yt.target="_blank";yt.rel="noopener";go.appendChild(yt);
     if(v.ti!=null&&T[v.ti]){var g3=el("a","ask-go alt","Go to timeline entry");g3.href="#tl-"+v.ti;g3.addEventListener("click",function(e){e.preventDefault();jump(function(){return W.CSG_NAV&&W.CSG_NAV.entry(v.ti);});});go.appendChild(g3);}}
@@ -191,7 +195,7 @@ function init(){
   form.addEventListener("submit",function(e){e.preventDefault();var q=input.value;input.value="";ask(q);input.focus();});
   panel.addEventListener("keydown",function(e){if(e.key==="Escape"){e.stopPropagation();close();}});
   panel.appendChild(head);panel.appendChild(log);panel.appendChild(form);
-  var g=say("bot","Hello. I\u2019m a search tool, not a person and not an AI. I look through this site\u2019s own archive (the timeline, the heritage section and the videos) and point you to the matching entry. Nothing you type leaves your browser.");
+  var g=say("bot","Hello. I\u2019m a search tool, not a person and not an AI. I look through this site\u2019s own archive (the timeline, the heritage section, the FAQ and the videos) and point you to the matching entry. Nothing you type leaves your browser.");
   g.appendChild(el("p","ask-hint","Try one of these, or type your own:"));
   var chips=el("div","ask-chips");
   ["When did MARCOM move to Vallejo?","Fleet Week","Battle of Machias","Camp Roberts"].forEach(function(c){var b=el("button","ask-chip",c);b.type="button";b.addEventListener("click",function(){ask(c);input.focus();});chips.appendChild(b);});

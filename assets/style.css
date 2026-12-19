@@ -226,3 +226,11 @@ h3{font-size:1.25rem;margin:1em 0 .4em}
 .entry.flash,.htl li.flash{box-shadow:0 0 0 3px var(--brass);background:#fff8dc;transition:box-shadow .3s,background .3s}
 @media (max-width:640px){.ask-btn{right:10px;bottom:10px;padding:10px 15px}.ask-panel{right:8px;left:8px;bottom:62px;width:auto;max-width:none;height:min(560px,calc(100vh - 80px));height:min(560px,calc(100dvh - 80px))}}
 @media print{.ask-btn,.ask-panel{display:none!important}}
+
+/* faq */
+.faq{display:grid;gap:12px;margin-top:18px}
+.faq-item{background:#fff;border:1px solid var(--line);border-left:5px solid var(--brass);border-radius:0 12px 12px 0;padding:0 20px}
+.faq-item summary{cursor:pointer;font:700 1.1rem var(--serif);color:var(--navy);padding:16px 0;list-style-position:outside}
+.faq-item[open] summary{border-bottom:1px solid var(--line)}
+.faq-a{padding:6px 0 10px}.faq-a a{color:var(--sea);text-decoration:underline;font-weight:600}
+.faq-item.flash{box-shadow:0 0 0 3px var(--brass);background:#fff8dc;transition:box-shadow .3s,background .3s}
